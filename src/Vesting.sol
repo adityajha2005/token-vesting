@@ -129,14 +129,14 @@ contract TokenVesting is Ownable, ReentrancyGuard, Pausable {
         totalVested += schedule.tgeAmount;
 
         //if past cliff, unlock the rest of the tokens
-        if(elapsed>=schedule.cliff){
-            uint256 vestingDuration = schedule.duration - (schedule.cliff - schedule.start);
+        if(block.timestamp>=schedule.cliff){
             uint256 timeAfterCliff = block.timestamp - schedule.cliff;
-            if(timeAfterCliff>vestingDuration){
-                    timeAfterCliff = vestingDuration;
+            uint256 vestingDurationAfterCliff = schedule.duration - (schedule.cliff - schedule.start);
+            if(timeAfterCliff>vestingDurationAfterCliff){
+                    timeAfterCliff = vestingDurationAfterCliff;
             }
 
-        uint256 linearVested = (schedule.amountTotal - schedule.tgeAmount) * timeAfterCliff / vestingDuration;
+        uint256 linearVested = (schedule.amountTotal - schedule.tgeAmount) * timeAfterCliff / vestingDurationAfterCliff;
         totalVested += linearVested;        
         }
 

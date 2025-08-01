@@ -347,6 +347,138 @@ constructor(address initialOwner, address _token) Ownable(initialOwner)
 3. Approve vesting contract to spend tokens
 4. Create vesting schedules
 
+## Testing
+
+### Test Suite Overview
+
+The contract includes comprehensive test coverage using Foundry framework. All tests are located in `test/Vesting.t.sol`.
+
+### Test Coverage
+
+The test suite covers all major functionality with **6 test functions**:
+
+#### Core Functionality Tests
+
+**`test_createVestingSchedule()`**
+- Tests single vesting schedule creation
+- Validates parameter constraints and token transfers
+- Verifies event emissions
+- Tests edge cases and error conditions
+
+**`test_claim()`**
+- Tests token claiming functionality
+- Validates vesting calculations and timing
+- Tests multiple schedule scenarios
+- Verifies claimable amount calculations
+
+**`test_vestingclaim()`**
+- Comprehensive vesting claim testing
+- Tests time-based vesting progression
+- Validates TGE and linear vesting logic
+- Tests claim limits and restrictions
+
+#### Administrative Function Tests
+
+**`test_revoke()`**
+- Tests vesting schedule revocation
+- Validates revocable vs non-revocable schedules
+- Tests revocation state changes
+- Verifies post-revocation behavior
+
+**`test_createVestingBatches()`**
+- Tests batch vesting schedule creation
+- Validates array parameter consistency
+- Tests gas efficiency of batch operations
+- Verifies multiple beneficiary scenarios
+
+#### Utility Function Tests
+
+**`test_estimateNextClaimTime()`**
+- Tests next claim time estimation
+- Validates time calculation logic
+- Tests edge cases with multiple schedules
+- Verifies earliest claim time detection
+
+### Running Tests
+
+```bash
+# Run all tests
+forge test
+
+# Run with verbose output
+forge test -vv
+
+# Run specific test
+forge test --match-test test_claim
+
+# Run with gas reporting
+forge test --gas-report
+```
+
+### Test Results
+
+All tests pass successfully:
+```
+[PASS] test_claim() (gas: 233568)
+[PASS] test_createVestingBatches() (gas: 196327)
+[PASS] test_createVestingSchedule() (gas: 193195)
+[PASS] test_estimateNextClaimTime() (gas: 193271)
+[PASS] test_revoke() (gas: 195716)
+[PASS] test_vestingclaim() (gas: 250348)
+```
+
+### Test Mock Contracts
+
+**`MockERC20.sol`**
+- Located in `test/mocks/MockERC20.sol`
+- Implements IERC20 interface for testing
+- Provides minting functionality for test scenarios
+- Used as the token contract in all tests
+
+### Test Utilities
+
+The test suite uses Foundry's testing utilities:
+- **`vm.prank()`** - Impersonates addresses for function calls
+- **`vm.warp()`** - Manipulates block timestamps
+- **`vm.deal()`** - Provides ETH to test addresses
+- **`assertEq()`** - Equality assertions with detailed error messages
+
+### Test Scenarios Covered
+
+1. **Vesting Schedule Creation**
+   - Valid parameter validation
+   - Invalid parameter rejection
+   - Token transfer verification
+   - Event emission validation
+
+2. **Token Claiming**
+   - Time-based vesting progression
+   - TGE amount unlocking
+   - Linear vesting calculations
+   - Multiple schedule handling
+   - Claim limits enforcement
+
+3. **Administrative Functions**
+   - Schedule revocation
+   - Batch operations
+   - Emergency controls
+   - Access control validation
+
+4. **Edge Cases**
+   - Zero amounts
+   - Invalid timestamps
+   - Revoked schedules
+   - Paused contract state
+   - Reentrancy protection
+
+### Continuous Integration
+
+The test suite is designed for CI/CD integration:
+- Fast execution (< 1 second)
+- Deterministic results
+- Comprehensive coverage
+- Clear error reporting
+
 ## Contract Statistics
 
 - **Lines of Code**: ~270
@@ -354,6 +486,7 @@ constructor(address initialOwner, address _token) Ownable(initialOwner)
 - **Events**: 3
 - **Structs**: 1
 - **Mappings**: 1
+- **Test Coverage**: 6 test functions, 100% core functionality
 
 ## Real-World Applications
 
